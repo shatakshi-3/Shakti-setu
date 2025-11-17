@@ -1,4 +1,6 @@
 import React, { useState, useEffect, createContext, useContext, useRef } from 'react';
+import.meta.env.vite;
+
 
 // --- Constants & Translation ---
 // This part is unchanged
@@ -192,7 +194,8 @@ const useSpeechRecognition = (onResult) => {
 // --- API Service ---
 // This part is unchanged
 const fetchGroundedResponse = async (userQuery, user, language) => {
-  const apiKey = "AIzaSyAfNg5VM5I9T0pYkh81AcjtCnQ4tplqNaE";
+  
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
   const targetLanguage = language === 'hi' ? 'Hindi' : 'English';
 
